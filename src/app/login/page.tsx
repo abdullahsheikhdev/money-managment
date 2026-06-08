@@ -14,7 +14,7 @@ export default function LoginPage() {
     <div>
       {logpage ? 
       (
-        <div className="min-h-screen relative font-sans flex flex-col">
+      <div className="min-h-screen relative font-sans text-gray-700 flex flex-col">
       {/* Background Split */}
       <div className="absolute inset-0 z-0 flex">
         <div className="w-full lg:w-[60%] bg-[#F3F7FA] h-full" />
@@ -35,7 +35,8 @@ export default function LoginPage() {
         {/* Header */}
         <header className="flex justify-between items-center py-6 px-6 md:px-12 w-full">
           <div className="text-3xl font-extrabold text-[#00501A] flex items-baseline gap-2">
-            হিসাব রক্ষক
+            উন্নতি
+            <span className="text-sm font-medium text-gray-600">(Unnoti)</span>
           </div>
           <div className="flex items-center gap-2 text-gray-700 hover:text-gray-900 cursor-pointer transition-colors">
             <Languages className="w-5 h-5" />
@@ -163,7 +164,7 @@ export default function LoginPage() {
       </header>
 
       {/* Main content */}
-      <main className="flex-1 flex flex-col lg:flex-row items-center justify-center p-6 md:p-12 gap-10 lg:gap-20 max-w-7xl mx-auto w-full">
+      <main className="flex-1 flex flex-col lg:flex-row items-center justify-center p-6 md:p-2 gap-10 lg:gap-20 max-w-7xl mx-auto w-full">
         
         {/* Left Column */}
         <div className="flex-1 max-w-xl w-full">
@@ -189,16 +190,19 @@ export default function LoginPage() {
         </div>
 
         {/* Right Column / Form Card */}
-        <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 w-full max-w-115 border border-gray-100">
-          <h2 className="text-[26px] font-extrabold text-[#0B1E28] mb-2">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
-          <p className="text-sm text-gray-500 mb-8 font-medium">নিবন্ধন করতে নিচের তথ্যগুলো পূরণ করুন</p>
+        <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] px-8 py-6 w-full max-w-115 border border-gray-100">
+          <div className="flex flex-col items-center text-center mb-2">
+            <h2 className="text-[26px] font-extrabold text-[#0B1E28] mb-2">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+            <p className="text-sm text-gray-500 mb-2 font-medium">নিবন্ধন করতে নিচের তথ্যগুলো পূরণ করুন</p>
+          </div>
+          
           
           <div className="mb-6">
             <label className="block text-sm font-semibold text-gray-700 mb-3">আপনি কোন মোড ব্যবহার করতে চান?</label>
-            <div className="flex gap-4">
+            <div className="md:flex gap-4">
               <button 
                 onClick={() => setMode('family')}
-                className={`flex-1 border rounded-xl p-5 flex flex-col items-center justify-center gap-2 transition-all ${
+                className={`md:flex-1 w-full border rounded-xl p-5 flex md:flex-col items-center justify-center gap-2 mb-2 transition-all ${
                   mode === 'family' 
                     ? 'border-[#00501A] bg-[#EAF4EB] text-[#00501A] ring-1 ring-[#00501A]' 
                     : 'border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -206,15 +210,14 @@ export default function LoginPage() {
               >
                 <Home className="w-7 h-7" />
                 <div className="text-center">
-                  <div className="font-extrabold text-base">ফ্যামিলি</div>
-                  <div className="font-bold text-sm">(Family)</div>
+                  <div className="font-extrabold text-base">ফ্যামিলি<samp className="font-bold text-sm">(Family)</samp></div>
                   <div className="text-[11px] mt-1 font-medium opacity-80">পুরো পরিবারের হিসাব</div>
                 </div>
               </button>
               
               <button 
                 onClick={() => setMode('bachelor')}
-                className={`flex-1 border rounded-xl p-5 flex flex-col items-center justify-center gap-2 transition-all ${
+                className={`md:flex-1 w-full border rounded-xl p-5 flex md:flex-col items-center justify-center gap-2 mb-2 transition-all ${
                   mode === 'bachelor' 
                     ? 'border-[#00501A] bg-[#EAF4EB] text-[#00501A] ring-1 ring-[#00501A]' 
                     : 'border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -222,9 +225,8 @@ export default function LoginPage() {
               >
                 <Building2 className="w-7 h-7" />
                 <div className="text-center">
-                  <div className="font-extrabold text-base">ব্যাচেলর</div>
-                  <div className="font-bold text-sm">(Bachelor)</div>
-                  <div className="text-[11px] mt-1 font-medium opacity-80">মেস বা হোস্টেলের হিসাব</div>
+                  <div className="font-extrabold text-base">ব্যাচেলর<samp className="font-bold text-sm">(Bachelor)</samp></div>
+                  <div className="text-[11px] mt-1 font-medium opacity-80">মেস বা হোস্টেলের হিসাব</div>
                 </div>
               </button>
             </div>
@@ -267,7 +269,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 mt-4 pt-1">
+            <div className="flex items-start gap-3 mt-2 pt-1">
               <input 
                 type="checkbox" 
                 id="terms" 
@@ -280,13 +282,13 @@ export default function LoginPage() {
 
             <button 
               type="submit" 
-              className="w-full bg-[#00501A] hover:bg-[#003d14] text-white font-extrabold text-base rounded-lg py-4 mt-8 transition-colors shadow-md"
+              className="w-full bg-[#00501A] hover:bg-[#003d14] text-white font-extrabold text-base rounded-lg py-4 mt-2 transition-colors shadow-md"
             >
               এগিয়ে যান (Continue)
             </button>
           </form>
           
-          <div className="text-center mt-8 text-sm text-gray-700 font-medium">
+          <div className="text-center mt-4 text-sm text-gray-700 font-medium">
             ইতিমধ্যেই অ্যাকাউন্ট আছে? <button onClick={() => setLogpage(true)} className="text-[#00501A] font-extrabold hover:underline ml-1">লগ ইন করুন</button>
           </div>
         </div>
